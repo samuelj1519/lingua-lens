@@ -3,6 +3,7 @@ import { CacheService } from './cache/CacheService';
 import { ConfigService } from './config/ConfigService';
 import { DocTranslationService } from './document/DocTranslationService';
 import { PreviewContentProvider } from './document/PreviewContentProvider';
+import { resolveActiveTargetDocument } from './document/resolveActiveDocument';
 import { createHoverProvider } from './hover/TranslateHoverProvider';
 import { createSelectionHoverProvider } from './hover/SelectionHoverProvider';
 import { registerDocumentCodeLens } from './document/DocumentCodeLensProvider';
@@ -213,10 +214,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }
   });
 
-  reg('linguaLens.translateDocument', () => {
-    const editor = vscode.window.activeTextEditor;
-    if (!editor) return;
-    return docService.openPreview(editor.document);
+  reg('linguaLens.translateDocument', async () => {
+    const doc = await resolveActiveTargetDocument();
+    if (!doc) return;
+    return docService.openPreview(doc);
   });
 
   reg('linguaLens.refreshPreview', () => {
@@ -226,16 +227,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }
   });
 
-  reg('linguaLens.refreshDocumentTranslation', () => {
-    const editor = vscode.window.activeTextEditor;
-    if (!editor) return;
-    return docService.refreshDocumentTranslation(editor.document);
+  reg('linguaLens.refreshDocumentTranslation', async () => {
+    const doc = await resolveActiveTargetDocument();
+    if (!doc) return;
+    return docService.refreshDocumentTranslation(doc);
   });
 
-  reg('linguaLens.generateSideFile', () => {
-    const editor = vscode.window.activeTextEditor;
-    if (!editor) return;
-    return docService.generateSideFile(editor.document);
+  reg('linguaLens.generateSideFile', async () => {
+    const doc = await resolveActiveTargetDocument();
+    if (!doc) return;
+    return docService.generateSideFile(doc);
   });
 
   reg('linguaLens.clearCache', async () => {

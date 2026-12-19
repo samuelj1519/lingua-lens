@@ -75,21 +75,24 @@ export class DocTranslationService {
     return false;
   }
 
-  async openPreview(doc: vscode.TextDocument): Promise<void> {
-    if (this.rejectUnsupportedDocument(doc)) return;
+  private async ensurePrivacyAllowed(doc: vscode.TextDocument): Promise<boolean> {
     const block = this.guard.check(doc);
+    if (!block) return true;
+    if (block === 'noAck') {
+      return this.guard.ensureAcknowledged(true);
+    }
     if (block === 'excluded') {
       void vscode.window.showWarningMessage(t('doc.fileExcluded'));
-      return;
+      return false;
     }
-    if (block) {
-      if (block === 'noAck') {
-        if (!(await this.guard.ensureAcknowledged(true))) return;
-      } else if (block === 'disabled') {
-        void vscode.window.showWarningMessage(t('doc.disabled'));
-        return;
-      }
+    if (block === 'disabled' || block === 'workspaceDisabled') {
+      void vscode.window.showWarningMessage(t('doc.disabled'));
+      return false;
     }
+    return false;
+  }
+
+  private async openPreviewAfterChecks(doc: vscode.TextDocument): Promise<void> {
     const cfg = this.config.get(doc.uri);
     const segments = this.segment(doc);
     const text = doc.getText();
@@ -107,8 +110,15 @@ export class DocTranslationService {
     });
   }
 
+  async openPreview(doc: vscode.TextDocument): Promise<void> {
+    if (this.rejectUnsupportedDocument(doc)) return;
+    if (!(await this.ensurePrivacyAllowed(doc))) return;
+    await this.openPreviewAfterChecks(doc);
+  }
+
   async refreshDocumentTranslation(doc: vscode.TextDocument): Promise<void> {
     if (this.rejectUnsupportedDocument(doc)) return;
+    if (!(await this.ensurePrivacyAllowed(doc))) return;
     const cfg = this.config.get(doc.uri);
     const segments = this.segment(doc);
     const text = doc.getText();
@@ -120,7 +130,7 @@ export class DocTranslationService {
     const previewUri = this.previewUriFor(doc.uri, cfg.targetLanguage);
     const session = this.sessions.get(previewUri.toString());
     if (!session) {
-      await this.openPreview(doc);
+      await this.openPreviewAfterChecks(doc);
       return;
     }
     await this.refresh(previewUri, { bypassCache: true });
@@ -155,6 +165,7 @@ export class DocTranslationService {
 
   async generateSideFile(doc: vscode.TextDocument): Promise<void> {
     if (this.rejectUnsupportedDocument(doc)) return;
+    if (!(await this.ensurePrivacyAllowed(doc))) return;
     const cfg = this.config.get(doc.uri);
     const segments = this.segment(doc);
     const text = doc.getText();

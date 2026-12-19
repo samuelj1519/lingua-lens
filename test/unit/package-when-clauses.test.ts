@@ -28,4 +28,23 @@ describe('package.json menu when clauses', () => {
       expect(w).not.toMatch(/=~/);
     }
   });
+
+  it('enables editor/title translate and side-file actions for MD Reader views and markdown extensions without global context key', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
+      contributes?: { menus?: { 'editor/title'?: { command?: string; when?: string }[] } };
+    };
+    const editorTitle = pkg.contributes?.menus?.['editor/title'] ?? [];
+    for (const commandId of ['linguaLens.translateDocument', 'linguaLens.generateSideFile']) {
+      const item = editorTitle.find((entry) => entry.command === commandId);
+      expect(item, `${commandId} must exist in editor/title`).toBeDefined();
+      const when = item?.when ?? '';
+      expect(when).toContain("activeCustomEditorId == 'mdReader.readingView'");
+      expect(when).toContain("activeWebviewPanelId == 'mdReader.reusableReadingView'");
+      expect(when).toContain('.md');
+      expect(when).toContain('.markdown');
+      expect(when).toContain('.MD');
+      expect(when).toContain('.MARKDOWN');
+      expect(when).not.toContain('mdReader.reusableReadingViewActive');
+    }
+  });
 });

@@ -2,7 +2,7 @@
   "name": "lingua-lens",
   "displayName": "LinguaLens - Translate Comments & Docs",
   "description": "Translate comments, strings, and docs in the editor with your own OpenAI-compatible LLM.",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "publisher": "samuelj1519",
   "homepage": "https://github.com/samuelj1519/lingua-lens#readme",
   "bugs": {
@@ -351,7 +351,7 @@
       "editor/title": [
         {
           "command": "linguaLens.translateDocument",
-          "when": "resourceScheme != lingualens && (resourceLangId == markdown || resourceLangId == plaintext || resourceLangId == json || resourceLangId == jsonc || resourceLangId == yaml || resourceLangId == toml || resourceLangId == xml || resourceExtname == .json || resourceExtname == .jsonc || resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .toml || resourceExtname == .xml || resourceExtname == .plist || resourceExtname == .JSON || resourceExtname == .YAML || resourceExtname == .YML || resourceExtname == .TOML || resourceExtname == .XML || resourceExtname == .PLIST)",
+          "when": "resourceScheme != lingualens && (resourceLangId == markdown || resourceLangId == plaintext || resourceLangId == json || resourceLangId == jsonc || resourceLangId == yaml || resourceLangId == toml || resourceLangId == xml || resourceExtname == .md || resourceExtname == .markdown || resourceExtname == .MD || resourceExtname == .MARKDOWN || resourceExtname == .json || resourceExtname == .jsonc || resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .toml || resourceExtname == .xml || resourceExtname == .plist || resourceExtname == .JSON || resourceExtname == .YAML || resourceExtname == .YML || resourceExtname == .TOML || resourceExtname == .XML || resourceExtname == .PLIST) || activeCustomEditorId == 'mdReader.readingView' || activeWebviewPanelId == 'mdReader.reusableReadingView'",
           "group": "navigation@1"
         },
         {
@@ -362,7 +362,7 @@
         },
         {
           "command": "linguaLens.generateSideFile",
-          "when": "resourceScheme != lingualens && (resourceLangId == markdown || resourceLangId == plaintext || resourceLangId == json || resourceLangId == jsonc || resourceLangId == yaml || resourceLangId == toml || resourceLangId == xml || resourceExtname == .json || resourceExtname == .jsonc || resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .toml || resourceExtname == .xml || resourceExtname == .plist || resourceExtname == .JSON || resourceExtname == .YAML || resourceExtname == .YML || resourceExtname == .TOML || resourceExtname == .XML || resourceExtname == .PLIST)",
+          "when": "resourceScheme != lingualens && (resourceLangId == markdown || resourceLangId == plaintext || resourceLangId == json || resourceLangId == jsonc || resourceLangId == yaml || resourceLangId == toml || resourceLangId == xml || resourceExtname == .md || resourceExtname == .markdown || resourceExtname == .MD || resourceExtname == .MARKDOWN || resourceExtname == .json || resourceExtname == .jsonc || resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .toml || resourceExtname == .xml || resourceExtname == .plist || resourceExtname == .JSON || resourceExtname == .YAML || resourceExtname == .YML || resourceExtname == .TOML || resourceExtname == .XML || resourceExtname == .PLIST) || activeCustomEditorId == 'mdReader.readingView' || activeWebviewPanelId == 'mdReader.reusableReadingView'",
           "group": "1_linguaLens"
         }
       ],

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.4
+
+- **MD Reader integration**: whole-document translate, refresh, and generate-side-file commands resolve the Markdown document shown in an active MD Reader reading view (in-place Custom Editor or reusable reading tab) through the optional `mdReader.getActiveDocumentUri` command. The returned value is validated as a URI pointing to a `.md` or `.markdown` file outside the LinguaLens preview scheme; if MD Reader is not installed or returns an invalid value, the commands fall back silently.
+- **Title bar**: the `editor/title` actions for `linguaLens.translateDocument` and `linguaLens.generateSideFile` are shown while an MD Reader reading view is active (`activeCustomEditorId == 'mdReader.readingView'` or `activeWebviewPanelId == 'mdReader.reusableReadingView'`), and also match `.md` / `.markdown` extensions including uppercase variants.
+- **Privacy**: preview, refresh, and side-file generation share one `PrivacyGuard` check, so excluded files and disabled document translation are refused consistently, including when refreshing an existing preview.
+
+### 0.8.4（中文）
+
+- **MD Reader 联动**：全文翻译、刷新和生成译文文件命令，可通过 MD Reader 提供的可选命令 `mdReader.getActiveDocumentUri` 找到当前阅读视图（原位 Custom Editor 或共享阅读 Tab）中显示的 Markdown 文档。返回值会校验为指向 `.md` 或 `.markdown` 文件、且不在 LinguaLens 预览 scheme 下的 URI；未安装 MD Reader 或返回值无效时静默回退。
+- **标题栏**：MD Reader 阅读视图激活时（`activeCustomEditorId == 'mdReader.readingView'` 或 `activeWebviewPanelId == 'mdReader.reusableReadingView'`），`editor/title` 中的 `linguaLens.translateDocument` 和 `linguaLens.generateSideFile` 会显示；同时匹配 `.md` / `.markdown` 扩展名及其大写形式。
+- **隐私**：预览、刷新和生成译文文件共用同一处 `PrivacyGuard` 检查，被排除的文件和已关闭的文档翻译会被一致拒绝，刷新已有预览时也一样。
+
 ## 0.8.3
 
 - **Cache**: document batches match glossary terms per segment for both the prompt and the cache key, so an unchanged segment reuses the stored translation instead of calling the model again.
